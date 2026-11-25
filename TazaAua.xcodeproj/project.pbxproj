@@ -1,0 +1,404 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		078F81149800D403B180E2A4 /* DayForecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B411B6784A1BFAEE538D222 /* DayForecast.swift */; };
+		139B7D969A46C0874731DE75 /* DayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93141EEE11E4D225BE15C21A /* DayDetailView.swift */; };
+		43012C3A7D9C18F7D1082BD7 /* TazaAuaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0569DDB3DE89433FBACF184C /* TazaAuaApp.swift */; };
+		8448749882C98ADE12B0163E /* ForecastListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3021298A7ADC24B493BE5AE5 /* ForecastListView.swift */; };
+		98898592134CA42B1242F844 /* ScenarioScreenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62133409FA96D593F7A63DD7 /* ScenarioScreenshots.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DD3B3EBD1DFC22E0E8F484FD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 07ACB68F0A90BAB20FAE2C29 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7732BCEEC571247849C9C117;
+			remoteInfo = TazaAua;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0569DDB3DE89433FBACF184C /* TazaAuaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TazaAuaApp.swift; sourceTree = "<group>"; };
+		1B411B6784A1BFAEE538D222 /* DayForecast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayForecast.swift; sourceTree = "<group>"; };
+		3021298A7ADC24B493BE5AE5 /* ForecastListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastListView.swift; sourceTree = "<group>"; };
+		62133409FA96D593F7A63DD7 /* ScenarioScreenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioScreenshots.swift; sourceTree = "<group>"; };
+		8CFCF6DD9257CAB2718DEB9A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		93141EEE11E4D225BE15C21A /* DayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailView.swift; sourceTree = "<group>"; };
+		D06232C53EBC7761E508D4F4 /* TazaAuaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TazaAuaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F38C16CF266ECB7DE14C88CD /* TazaAua.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TazaAua.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		79AE01FF3460C6EDC72E8D8A /* TazaAuaUITests */ = {
+			isa = PBXGroup;
+			children = (
+				62133409FA96D593F7A63DD7 /* ScenarioScreenshots.swift */,
+			);
+			path = TazaAuaUITests;
+			sourceTree = "<group>";
+		};
+		C78937A63FC23AF96CFE0EB9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F38C16CF266ECB7DE14C88CD /* TazaAua.app */,
+				D06232C53EBC7761E508D4F4 /* TazaAuaUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CFEF1934A08B497838A6DE9E /* TazaAua */ = {
+			isa = PBXGroup;
+			children = (
+				93141EEE11E4D225BE15C21A /* DayDetailView.swift */,
+				1B411B6784A1BFAEE538D222 /* DayForecast.swift */,
+				3021298A7ADC24B493BE5AE5 /* ForecastListView.swift */,
+				8CFCF6DD9257CAB2718DEB9A /* Info.plist */,
+				0569DDB3DE89433FBACF184C /* TazaAuaApp.swift */,
+			);
+			path = TazaAua;
+			sourceTree = "<group>";
+		};
+		E3830A88DFCED74479653E14 = {
+			isa = PBXGroup;
+			children = (
+				CFEF1934A08B497838A6DE9E /* TazaAua */,
+				79AE01FF3460C6EDC72E8D8A /* TazaAuaUITests */,
+				C78937A63FC23AF96CFE0EB9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7732BCEEC571247849C9C117 /* TazaAua */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94C40DA442EF222D8A5A79FB /* Build configuration list for PBXNativeTarget "TazaAua" */;
+			buildPhases = (
+				2C48031BAE44C170CB8E4CE9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TazaAua;
+			packageProductDependencies = (
+			);
+			productName = TazaAua;
+			productReference = F38C16CF266ECB7DE14C88CD /* TazaAua.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E92C3899256090B95527DA0E /* TazaAuaUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07C55F55FF24ADCE20864DB8 /* Build configuration list for PBXNativeTarget "TazaAuaUITests" */;
+			buildPhases = (
+				5F1638C5C6D6BAB579BADEFE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				69F24359DEC0DF2B50ED35A7 /* PBXTargetDependency */,
+			);
+			name = TazaAuaUITests;
+			packageProductDependencies = (
+			);
+			productName = TazaAuaUITests;
+			productReference = D06232C53EBC7761E508D4F4 /* TazaAuaUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		07ACB68F0A90BAB20FAE2C29 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					7732BCEEC571247849C9C117 = {
+						DevelopmentTeam = "";
+					};
+					E92C3899256090B95527DA0E = {
+						DevelopmentTeam = "";
+						TestTargetID = 7732BCEEC571247849C9C117;
+					};
+				};
+			};
+			buildConfigurationList = E70C13F339568D541BEBD3D2 /* Build configuration list for PBXProject "TazaAua" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E3830A88DFCED74479653E14;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C78937A63FC23AF96CFE0EB9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7732BCEEC571247849C9C117 /* TazaAua */,
+				E92C3899256090B95527DA0E /* TazaAuaUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2C48031BAE44C170CB8E4CE9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				139B7D969A46C0874731DE75 /* DayDetailView.swift in Sources */,
+				078F81149800D403B180E2A4 /* DayForecast.swift in Sources */,
+				8448749882C98ADE12B0163E /* ForecastListView.swift in Sources */,
+				43012C3A7D9C18F7D1082BD7 /* TazaAuaApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5F1638C5C6D6BAB579BADEFE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				98898592134CA42B1242F844 /* ScenarioScreenshots.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		69F24359DEC0DF2B50ED35A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7732BCEEC571247849C9C117 /* TazaAua */;
+			targetProxy = DD3B3EBD1DFC22E0E8F484FD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		24F5DDE5E5EEB6FFA19782A4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		2851E0D3DC4C5CC7E6E33A0E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5141FC43C910FAFD14B35C9A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = TazaAua/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = kz.turan.TazaAua;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8D52AD08FA95FA85D843AF20 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = kz.turan.TazaAuaUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TazaAua;
+			};
+			name = Debug;
+		};
+		A560B640C3069FEB8141C15F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = TazaAua/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = kz.turan.TazaAua;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D6F138ED244DA9DD783CF50E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = kz.turan.TazaAuaUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TazaAua;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		07C55F55FF24ADCE20864DB8 /* Build configuration list for PBXNativeTarget "TazaAuaUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D52AD08FA95FA85D843AF20 /* Debug */,
+				D6F138ED244DA9DD783CF50E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		94C40DA442EF222D8A5A79FB /* Build configuration list for PBXNativeTarget "TazaAua" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A560B640C3069FEB8141C15F /* Debug */,
+				5141FC43C910FAFD14B35C9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E70C13F339568D541BEBD3D2 /* Build configuration list for PBXProject "TazaAua" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2851E0D3DC4C5CC7E6E33A0E /* Debug */,
+				24F5DDE5E5EEB6FFA19782A4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 07ACB68F0A90BAB20FAE2C29 /* Project object */;
+}
