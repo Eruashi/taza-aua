@@ -18,6 +18,7 @@ struct AddPersonView: View {
             Form {
                 Section("Кто это") {
                     TextField("Имя, например «Даниал»", text: $name)
+                        .accessibilityLabel("Имя")
                         .accessibilityIdentifier("name-field")
                 }
                 Section {

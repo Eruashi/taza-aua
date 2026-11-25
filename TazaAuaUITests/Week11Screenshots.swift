@@ -25,7 +25,7 @@ final class Week11Screenshots: XCTestCase {
 
         // «Отмена» закрывает окно без новой записи
         app.buttons["Отмена"].tap()
-        XCTAssertFalse(app.staticTexts["Даниал"].exists)
+        XCTAssertFalse(app.person("Даниал").exists)
 
         app.buttons["add-person"].tap()
         let field = app.textFields["name-field"]
@@ -40,8 +40,15 @@ final class Week11Screenshots: XCTestCase {
         sleep(1); save("w11_3_form_filled")
 
         saveButton.tap()
-        XCTAssertTrue(app.staticTexts["Даниал"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Ребёнок · Бостандыкский р-н"].exists)
+        XCTAssertTrue(app.person("Даниал").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.person("Даниал").label.contains("Бостандыкский район"))
         sleep(1); save("w11_4_list_after")
+    }
+}
+
+extension XCUIApplication {
+    /// Строка человека: VoiceOver-метка начинается с имени.
+    func person(_ name: String) -> XCUIElement {
+        descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
     }
 }

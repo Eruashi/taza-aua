@@ -20,7 +20,7 @@ final class Week12Persistence: XCTestCase {
         field.tap(); field.typeText("Галина Петровна\n")
         app.buttons["65 лет и старше"].firstMatch.tap()
         app.buttons["save-person"].tap()
-        XCTAssertTrue(app.staticTexts["Галина Петровна"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.person("Галина Петровна").waitForExistence(timeout: 5))
         sleep(1); save("w12_1_added")
 
         app.terminate()
@@ -29,7 +29,7 @@ final class Week12Persistence: XCTestCase {
         app.launchArguments = []   // повторный запуск БЕЗ очистки
         app.launch()
         app.tabBars.buttons["Для кого"].tap()
-        XCTAssertTrue(app.staticTexts["Галина Петровна"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.person("Галина Петровна").waitForExistence(timeout: 5))
         sleep(1); save("w12_3_after_relaunch")
     }
 

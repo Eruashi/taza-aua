@@ -20,6 +20,7 @@ struct DayDetailView: View {
                         .foregroundStyle(.white)
                         .frame(width: 58, height: 58)
                         .background(day.verdict.color, in: Circle())
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(day.verdict.title)
                             .font(.title2.bold())
@@ -41,6 +42,7 @@ struct DayDetailView: View {
                         Circle()
                             .fill(hour.verdict.color)
                             .frame(width: 10, height: 10)
+                            .accessibilityHidden(true)
                         Text(hour.verdict.title)
                     }
                 }

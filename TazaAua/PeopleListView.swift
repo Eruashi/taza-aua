@@ -58,6 +58,7 @@ struct PersonRow: View {
                 .foregroundStyle(.white)
                 .frame(width: 40, height: 40)
                 .background(Color.accentColor, in: Circle())
+                .accessibilityHidden(true)   // значок — украшение, смысл в тексте
             VStack(alignment: .leading, spacing: 2) {
                 Text(person.name).font(.headline)
                 Text("\(person.sensitivity.rawValue) · \(person.district) р-н")
@@ -68,10 +69,13 @@ struct PersonRow: View {
             if person.notify {
                 Image(systemName: "bell.fill")
                     .foregroundStyle(.secondary)
-                    .accessibilityLabel("Предупреждения включены")
             }
         }
         .padding(.vertical, 2)
+        // VoiceOver читает строку целиком: «Даниал, Ребёнок, Бостандыкский район, предупреждения включены»
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(person.name), \(person.sensitivity.rawValue), \(person.district) район"
+                            + (person.notify ? ", предупреждения включены" : ", предупреждения выключены"))
     }
 }
 
