@@ -1,10 +1,15 @@
 import SwiftUI
+import SwiftData
 
 /// Экраны 10–12 прототипа: подробности одного дня.
 struct DayDetailView: View {
     let day: DayForecast
-    @State private var isReminderSet = false   // кнопка «Напомнить»
-    @State private var showsAQI = false        // показать или скрыть цифры
+    @Query private var reminders: [Reminder]   // напоминания из SwiftData
+    @Environment(\.modelContext) private var context
+    @State private var showsAQI = false        // показать или скрыть цифры — только на экране
+
+    private var dayKey: String { "\(day.weekday), \(day.date)" }
+    private var isReminderSet: Bool { reminders.contains { $0.dayKey == dayKey } }
 
     var body: some View {
         List {
@@ -60,7 +65,8 @@ struct DayDetailView: View {
                 let start = String(bestTime.prefix(5))
                 Section {
                     Button {
-                        isReminderSet = true
+                        context.insert(Reminder(dayKey: dayKey, time: start))
+                        try? context.save()   // сразу на диск, иначе после перезапуска напоминание пропадает
                     } label: {
                         Label(isReminderSet ? "Напоминание на \(start) поставлено" : "Напомнить о прогулке в \(start)",
                               systemImage: isReminderSet ? "checkmark.circle.fill" : "bell")
@@ -84,4 +90,5 @@ struct DayDetailView: View {
     NavigationStack {
         DayDetailView(day: DayForecast.samples[1])
     }
+    .modelContainer(for: [Person.self, Reminder.self], inMemory: true)
 }

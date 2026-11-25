@@ -14,6 +14,7 @@
 		8E2BF57B988738C63E3C8B56 /* Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5DD080A2B931D9409DC5617 /* Person.swift */; };
 		98898592134CA42B1242F844 /* ScenarioScreenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62133409FA96D593F7A63DD7 /* ScenarioScreenshots.swift */; };
 		ACBA7BE957056C2DD2818797 /* AddPersonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192C5D36ED50BA90F48FA80E /* AddPersonView.swift */; };
+		CD65FEA3E7912DD8DE030626 /* Week12Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69E3CBDFD087AAD6DB363ABE /* Week12Persistence.swift */; };
 		DB81E5D96BB89FAE571A5F42 /* PeopleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63A565F36243E2DE4F22B4C0 /* PeopleListView.swift */; };
 		E516BABF613D5AFE7B5223CA /* Week11Screenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02ABD345308B1A489511C7EA /* Week11Screenshots.swift */; };
 /* End PBXBuildFile section */
@@ -36,6 +37,7 @@
 		3021298A7ADC24B493BE5AE5 /* ForecastListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastListView.swift; sourceTree = "<group>"; };
 		62133409FA96D593F7A63DD7 /* ScenarioScreenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioScreenshots.swift; sourceTree = "<group>"; };
 		63A565F36243E2DE4F22B4C0 /* PeopleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeopleListView.swift; sourceTree = "<group>"; };
+		69E3CBDFD087AAD6DB363ABE /* Week12Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Week12Persistence.swift; sourceTree = "<group>"; };
 		8CFCF6DD9257CAB2718DEB9A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		93141EEE11E4D225BE15C21A /* DayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailView.swift; sourceTree = "<group>"; };
 		D06232C53EBC7761E508D4F4 /* TazaAuaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TazaAuaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -49,6 +51,7 @@
 			children = (
 				62133409FA96D593F7A63DD7 /* ScenarioScreenshots.swift */,
 				02ABD345308B1A489511C7EA /* Week11Screenshots.swift */,
+				69E3CBDFD087AAD6DB363ABE /* Week12Persistence.swift */,
 			);
 			path = TazaAuaUITests;
 			sourceTree = "<group>";
@@ -183,6 +186,7 @@
 			files = (
 				98898592134CA42B1242F844 /* ScenarioScreenshots.swift in Sources */,
 				E516BABF613D5AFE7B5223CA /* Week11Screenshots.swift in Sources */,
+				CD65FEA3E7912DD8DE030626 /* Week12Persistence.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

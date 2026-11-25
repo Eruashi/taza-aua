@@ -12,6 +12,7 @@ final class ScenarioScreenshots: XCTestCase {
 
     func testScenario() {
         let app = XCUIApplication()
+        app.launchArguments = ["-resetData"]   // чистые данные перед тестом
         app.launch()
         XCTAssertTrue(app.navigationBars["Прогноз"].waitForExistence(timeout: 10))
         sleep(1); save("1_list")

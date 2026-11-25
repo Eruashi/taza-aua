@@ -1,8 +1,10 @@
 import SwiftUI
+import SwiftData
 
 /// Вкладка «Для кого»: люди, за которых пользователь проверяет воздух.
 struct PeopleListView: View {
-    @State private var people: [Person] = Person.samples
+    @Query(sort: \Person.createdAt) private var people: [Person]
+    @Environment(\.modelContext) private var context
     @State private var isAdding = false
 
     var body: some View {
@@ -11,6 +13,10 @@ struct PeopleListView: View {
                 Section {
                     ForEach(people) { person in
                         PersonRow(person: person)
+                    }
+                    .onDelete { offsets in
+                        for i in offsets { context.delete(people[i]) }
+                        try? context.save()
                     }
                 } footer: {
                     Text("Для каждого человека совет учитывает его чувствительность и район.")
@@ -27,7 +33,15 @@ struct PeopleListView: View {
             }
             .sheet(isPresented: $isAdding) {
                 AddPersonView { newPerson in
-                    people.append(newPerson)
+                    context.insert(newPerson)
+                    try? context.save()   // сохраняем сразу: автосохранение не успевает, если приложение закрыть
+                }
+            }
+            .task {
+                // первый запуск: в списке сразу есть сам пользователь
+                if people.isEmpty {
+                    context.insert(Person(name: "Я", sensitivity: .adult, district: "Алмалинский", notify: false))
+                    try? context.save()
                 }
             }
         }
@@ -63,4 +77,5 @@ struct PersonRow: View {
 
 #Preview {
     PeopleListView()
+        .modelContainer(for: [Person.self, Reminder.self], inMemory: true)
 }

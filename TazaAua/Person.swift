@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 /// Насколько человек чувствителен к смогу — от этого зависит порог совета.
 enum Sensitivity: String, CaseIterable, Identifiable {
@@ -36,17 +37,36 @@ enum Districts {
                       "Жетысуский", "Медеуский", "Наурызбайский", "Турксибский"]
 }
 
-/// Человек, за которого пользователь проверяет воздух.
-struct Person: Identifiable {
-    let id = UUID()
+/// Человек, за которого пользователь проверяет воздух. Хранится в SwiftData.
+@Model
+final class Person {
     var name: String
-    var sensitivity: Sensitivity
+    var sensitivityRaw: String      // Sensitivity.rawValue — enum в SwiftData храним строкой
     var district: String
     var notify: Bool
+    var createdAt: Date
+
+    init(name: String, sensitivity: Sensitivity, district: String, notify: Bool, createdAt: Date = .now) {
+        self.name = name
+        self.sensitivityRaw = sensitivity.rawValue
+        self.district = district
+        self.notify = notify
+        self.createdAt = createdAt
+    }
+
+    var sensitivity: Sensitivity { Sensitivity(rawValue: sensitivityRaw) ?? .adult }
 }
 
-extension Person {
-    static let samples: [Person] = [
-        Person(name: "Я", sensitivity: .adult, district: "Алмалинский", notify: false)
-    ]
+/// Напоминание о прогулке на конкретный день. Хранится в SwiftData.
+@Model
+final class Reminder {
+    var dayKey: String       // «Четверг, 5 ноября»
+    var time: String         // «11:00»
+    var createdAt: Date
+
+    init(dayKey: String, time: String, createdAt: Date = .now) {
+        self.dayKey = dayKey
+        self.time = time
+        self.createdAt = createdAt
+    }
 }

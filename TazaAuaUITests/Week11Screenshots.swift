@@ -11,6 +11,7 @@ final class Week11Screenshots: XCTestCase {
 
     func testAddPerson() {
         let app = XCUIApplication()
+        app.launchArguments = ["-resetData"]   // чистые данные перед тестом
         app.launch()
         app.tabBars.buttons["Для кого"].tap()
         XCTAssertTrue(app.navigationBars["Для кого"].waitForExistence(timeout: 5))
