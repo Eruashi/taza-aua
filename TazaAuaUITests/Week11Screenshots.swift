@@ -29,13 +29,18 @@ final class Week11Screenshots: XCTestCase {
         app.buttons["add-person"].tap()
         let field = app.textFields["name-field"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.tap(); field.typeText("Даниал")
+        field.tap(); field.typeText("Даниал\n")
         app.buttons["Ребёнок"].firstMatch.tap()
+        app.buttons["district-picker"].firstMatch.tap()
+        let district = app.buttons["Бостандыкский район"].firstMatch
+        XCTAssertTrue(district.waitForExistence(timeout: 5))
+        district.tap()
         XCTAssertTrue(saveButton.isEnabled)
         sleep(1); save("w11_3_form_filled")
 
         saveButton.tap()
         XCTAssertTrue(app.staticTexts["Даниал"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Ребёнок · Бостандыкский р-н"].exists)
         sleep(1); save("w11_4_list_after")
     }
 }

@@ -37,6 +37,7 @@ struct AddPersonView: View {
                     Picker("Район", selection: $district) {
                         ForEach(Districts.all, id: \.self) { Text("\($0) район").tag($0) }
                     }
+                    .accessibilityIdentifier("district-picker")
                     Toggle("Предупреждать, когда опасно", isOn: $notify)
                 }
             }
