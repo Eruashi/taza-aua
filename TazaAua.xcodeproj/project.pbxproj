@@ -11,7 +11,11 @@
 		139B7D969A46C0874731DE75 /* DayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93141EEE11E4D225BE15C21A /* DayDetailView.swift */; };
 		43012C3A7D9C18F7D1082BD7 /* TazaAuaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0569DDB3DE89433FBACF184C /* TazaAuaApp.swift */; };
 		8448749882C98ADE12B0163E /* ForecastListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3021298A7ADC24B493BE5AE5 /* ForecastListView.swift */; };
+		8E2BF57B988738C63E3C8B56 /* Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5DD080A2B931D9409DC5617 /* Person.swift */; };
 		98898592134CA42B1242F844 /* ScenarioScreenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62133409FA96D593F7A63DD7 /* ScenarioScreenshots.swift */; };
+		ACBA7BE957056C2DD2818797 /* AddPersonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192C5D36ED50BA90F48FA80E /* AddPersonView.swift */; };
+		DB81E5D96BB89FAE571A5F42 /* PeopleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63A565F36243E2DE4F22B4C0 /* PeopleListView.swift */; };
+		E516BABF613D5AFE7B5223CA /* Week11Screenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02ABD345308B1A489511C7EA /* Week11Screenshots.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -25,14 +29,18 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		02ABD345308B1A489511C7EA /* Week11Screenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Week11Screenshots.swift; sourceTree = "<group>"; };
 		0569DDB3DE89433FBACF184C /* TazaAuaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TazaAuaApp.swift; sourceTree = "<group>"; };
+		192C5D36ED50BA90F48FA80E /* AddPersonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPersonView.swift; sourceTree = "<group>"; };
 		1B411B6784A1BFAEE538D222 /* DayForecast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayForecast.swift; sourceTree = "<group>"; };
 		3021298A7ADC24B493BE5AE5 /* ForecastListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastListView.swift; sourceTree = "<group>"; };
 		62133409FA96D593F7A63DD7 /* ScenarioScreenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioScreenshots.swift; sourceTree = "<group>"; };
+		63A565F36243E2DE4F22B4C0 /* PeopleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeopleListView.swift; sourceTree = "<group>"; };
 		8CFCF6DD9257CAB2718DEB9A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		93141EEE11E4D225BE15C21A /* DayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailView.swift; sourceTree = "<group>"; };
 		D06232C53EBC7761E508D4F4 /* TazaAuaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TazaAuaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F38C16CF266ECB7DE14C88CD /* TazaAua.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TazaAua.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F5DD080A2B931D9409DC5617 /* Person.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Person.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -40,6 +48,7 @@
 			isa = PBXGroup;
 			children = (
 				62133409FA96D593F7A63DD7 /* ScenarioScreenshots.swift */,
+				02ABD345308B1A489511C7EA /* Week11Screenshots.swift */,
 			);
 			path = TazaAuaUITests;
 			sourceTree = "<group>";
@@ -56,10 +65,13 @@
 		CFEF1934A08B497838A6DE9E /* TazaAua */ = {
 			isa = PBXGroup;
 			children = (
+				192C5D36ED50BA90F48FA80E /* AddPersonView.swift */,
 				93141EEE11E4D225BE15C21A /* DayDetailView.swift */,
 				1B411B6784A1BFAEE538D222 /* DayForecast.swift */,
 				3021298A7ADC24B493BE5AE5 /* ForecastListView.swift */,
 				8CFCF6DD9257CAB2718DEB9A /* Info.plist */,
+				63A565F36243E2DE4F22B4C0 /* PeopleListView.swift */,
+				F5DD080A2B931D9409DC5617 /* Person.swift */,
 				0569DDB3DE89433FBACF184C /* TazaAuaApp.swift */,
 			);
 			path = TazaAua;
@@ -155,9 +167,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ACBA7BE957056C2DD2818797 /* AddPersonView.swift in Sources */,
 				139B7D969A46C0874731DE75 /* DayDetailView.swift in Sources */,
 				078F81149800D403B180E2A4 /* DayForecast.swift in Sources */,
 				8448749882C98ADE12B0163E /* ForecastListView.swift in Sources */,
+				DB81E5D96BB89FAE571A5F42 /* PeopleListView.swift in Sources */,
+				8E2BF57B988738C63E3C8B56 /* Person.swift in Sources */,
 				43012C3A7D9C18F7D1082BD7 /* TazaAuaApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -167,6 +182,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				98898592134CA42B1242F844 /* ScenarioScreenshots.swift in Sources */,
+				E516BABF613D5AFE7B5223CA /* Week11Screenshots.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
