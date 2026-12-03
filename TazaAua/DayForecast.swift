@@ -1,10 +1,20 @@
 import SwiftUI
 
 /// Вердикт — то, что пользователь видит вместо цифры AQI.
-enum Verdict {
-    case canWalk      // «Можно гулять»
-    case limitTime    // «Сократите время на улице»
-    case stayHome     // «Оставайтесь дома»
+enum Verdict: Int, Comparable {
+    case stayHome = 0   // «Оставайтесь дома»
+    case limitTime = 1  // «Сократите время на улице»
+    case canWalk = 2    // «Можно гулять»
+
+    static func < (a: Verdict, b: Verdict) -> Bool { a.rawValue < b.rawValue }
+
+    /// Неделя 13: вердикт считается по порогу конкретного человека, а не один на всех
+    /// (замечание Гульнары: «Я добавила маму, а совет всё про ребёнка»).
+    init(aqi: Int, threshold: Int) {
+        if aqi <= threshold { self = .canWalk }
+        else if aqi <= threshold * 3 / 2 { self = .limitTime }
+        else { self = .stayHome }
+    }
 
     var title: String {
         switch self {
@@ -40,56 +50,80 @@ enum Verdict {
     }
 }
 
-/// Прогноз на один час внутри дня.
+/// Прогноз на один час: время и AQI (пост Казгидромета).
 struct HourForecast: Identifiable {
     let id = UUID()
     let time: String      // «11:00»
-    let verdict: Verdict
+    let aqi: Int
+
+    func verdict(for threshold: Int) -> Verdict { Verdict(aqi: aqi, threshold: threshold) }
 }
 
 extension HourForecast {
     /// Сегодня по часам — для шкалы на экране «Прогноз».
     static let today: [HourForecast] = [
-        .init(time: "08:00", verdict: .stayHome), .init(time: "11:00", verdict: .limitTime),
-        .init(time: "14:00", verdict: .canWalk), .init(time: "17:00", verdict: .canWalk),
-        .init(time: "20:00", verdict: .limitTime), .init(time: "23:00", verdict: .stayHome)
+        .init(time: "08:00", aqi: 170), .init(time: "11:00", aqi: 125),
+        .init(time: "14:00", aqi: 72),  .init(time: "17:00", aqi: 92),
+        .init(time: "20:00", aqi: 130), .init(time: "23:00", aqi: 165)
     ]
+
+    /// Окно «с … до …» из лучших часов; nil — гулять нельзя ни в какой час.
+    static func bestWindow(_ hours: [HourForecast], threshold: Int) -> (start: String, end: String, verdict: Verdict)? {
+        guard let best = hours.map({ $0.verdict(for: threshold) }).max(), best != .stayHome else { return nil }
+        let idx = hours.indices.filter { hours[$0].verdict(for: threshold) == best }
+        let first = idx.first!, last = idx.last!
+        let end = last + 1 < hours.count ? hours[last + 1].time : hours[last].time
+        return (hours[first].time, end, best)
+    }
 }
 
-/// Одна запись списка «Следующие дни» — то, что меняется от строки к строке.
+/// Один день списка «Следующие дни».
 struct DayForecast: Identifiable {
     let id = UUID()
     let weekday: String       // «Четверг»
     let date: String          // «5 ноября»
-    let verdict: Verdict      // главный ответ дня
-    let summary: String       // подпись под вердиктом
-    let bestTime: String?     // лучшее время для прогулки, если оно есть
-    let maxAQI: Int           // максимальный AQI за день (пост Казгидромета)
+    let day: Int              // число месяца — для уведомления
     let hours: [HourForecast]
+
+    var key: String { "\(weekday), \(date)" }
+    var maxAQI: Int { hours.map(\.aqi).max() ?? 0 }
+
+    func verdict(for threshold: Int) -> Verdict {
+        HourForecast.bestWindow(hours, threshold: threshold)?.verdict ?? .stayHome
+    }
+
+    func bestTime(for threshold: Int) -> String? {
+        HourForecast.bestWindow(hours, threshold: threshold).map { "\($0.start)–\($0.end)" }
+    }
+
+    func summary(for threshold: Int) -> String {
+        guard let w = HourForecast.bestWindow(hours, threshold: threshold) else { return "Весь день опасно" }
+        return w.verdict == .canWalk ? "Можно гулять с \(w.start) до \(w.end)"
+                                     : "Только короткая прогулка, \(w.start)–\(w.end)"
+    }
+
+    /// Ближайший следующий день, когда этому человеку можно гулять (ответ Ержану «А когда тогда?»).
+    func nextGoodDay(for threshold: Int) -> DayForecast? {
+        let all = DayForecast.samples
+        guard let i = all.firstIndex(where: { $0.key == key }) else { return nil }
+        return (Array(all[(i + 1)...]) + Array(all[..<i])).first { $0.verdict(for: threshold) == .canWalk }
+    }
 }
 
 extension DayForecast {
-    /// Учебные записи: Алмалинский район, профиль «Ребёнок», ноябрь 2026.
+    /// Учебные данные: Алмалинский район, ноябрь 2026, AQI по часам.
     static let samples: [DayForecast] = [
-        DayForecast(weekday: "Среда", date: "4 ноября", verdict: .limitTime,
-                    summary: "Короткая прогулка — только днём",
-                    bestTime: "12:00–15:00", maxAQI: 148,
-                    hours: [.init(time: "08:00", verdict: .stayHome), .init(time: "12:00", verdict: .limitTime),
-                            .init(time: "15:00", verdict: .limitTime), .init(time: "19:00", verdict: .stayHome)]),
-        DayForecast(weekday: "Четверг", date: "5 ноября", verdict: .canWalk,
-                    summary: "Ветер с гор разгонит смог — лучший день недели для прогулки с ребёнком",
-                    bestTime: "11:00–18:00", maxAQI: 64,
-                    hours: [.init(time: "08:00", verdict: .limitTime), .init(time: "11:00", verdict: .canWalk),
-                            .init(time: "14:00", verdict: .canWalk), .init(time: "18:00", verdict: .limitTime)]),
-        DayForecast(weekday: "Пятница", date: "6 ноября", verdict: .stayHome,
-                    summary: "Весь день опасно для ребёнка",
-                    bestTime: nil, maxAQI: 187,
-                    hours: [.init(time: "08:00", verdict: .stayHome), .init(time: "12:00", verdict: .stayHome),
-                            .init(time: "15:00", verdict: .limitTime), .init(time: "19:00", verdict: .stayHome)]),
-        DayForecast(weekday: "Суббота", date: "7 ноября", verdict: .canWalk,
-                    summary: "Можно гулять",
-                    bestTime: "10:00–19:00", maxAQI: 52,
-                    hours: [.init(time: "08:00", verdict: .canWalk), .init(time: "12:00", verdict: .canWalk),
-                            .init(time: "16:00", verdict: .canWalk), .init(time: "20:00", verdict: .limitTime)])
+        DayForecast(weekday: "Среда", date: "4 ноября", day: 4,
+                    hours: [.init(time: "08:00", aqi: 175), .init(time: "12:00", aqi: 135),
+                            .init(time: "15:00", aqi: 140), .init(time: "19:00", aqi: 168)]),
+        DayForecast(weekday: "Четверг", date: "5 ноября", day: 5,
+                    hours: [.init(time: "08:00", aqi: 118), .init(time: "11:00", aqi: 64),
+                            .init(time: "14:00", aqi: 58),  .init(time: "18:00", aqi: 112)]),
+        DayForecast(weekday: "Пятница", date: "6 ноября", day: 6,
+                    hours: [.init(time: "08:00", aqi: 187), .init(time: "12:00", aqi: 172),
+                            .init(time: "15:00", aqi: 158), .init(time: "19:00", aqi: 181)]),
+        DayForecast(weekday: "Суббота", date: "7 ноября", day: 7,
+                    hours: [.init(time: "08:00", aqi: 92), .init(time: "12:00", aqi: 52),
+                            .init(time: "16:00", aqi: 60), .init(time: "20:00", aqi: 104)])
     ]
 }

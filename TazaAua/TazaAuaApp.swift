@@ -12,6 +12,7 @@ struct TazaAuaApp: App {
             try? context.delete(model: Person.self)
             try? context.delete(model: Reminder.self)
             try? context.save()
+            UserDefaults.standard.removeObject(forKey: "selectedPerson")
         }
         return container
     }()

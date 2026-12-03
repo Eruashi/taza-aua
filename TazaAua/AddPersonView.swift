@@ -9,6 +9,8 @@ struct AddPersonView: View {
     @State private var sensitivity: Sensitivity = .child
     @State private var district = "Алмалинский"
     @State private var notify = true
+    /// Неделя 13: новый человек сразу становится тем, для кого совет на главной.
+    @AppStorage("selectedPerson") private var selectedName = ""
 
     /// Имя обязательно: без него запись в списке не узнать.
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -18,6 +20,8 @@ struct AddPersonView: View {
             Form {
                 Section("Кто это") {
                     TextField("Имя, например «Даниал»", text: $name)
+                        .autocorrectionDisabled()          // iOS заменял «Даниал» на «Данила» (Айгуль)
+                        .textInputAutocapitalization(.words)
                         .accessibilityLabel("Имя")
                         .accessibilityIdentifier("name-field")
                 }
@@ -51,6 +55,7 @@ struct AddPersonView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Сохранить") {
                         onSave(Person(name: trimmedName, sensitivity: sensitivity, district: district, notify: notify))
+                        selectedName = trimmedName
                         dismiss()
                     }
                     .disabled(trimmedName.isEmpty)
