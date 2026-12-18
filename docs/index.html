@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taza Aua — артефакты курса</title>
+<style>
+:root{--red:#d2262f;--ink:#1d1d1f;--grey:#6e6e73;--line:#e5e5ea;--bg:#fff;--card:#f7f7f9;--link:#1a66c4}
+@media (prefers-color-scheme:dark){:root{--ink:#f2f2f7;--grey:#a1a1a6;--line:#38383a;--bg:#111113;--card:#1c1c1e;--link:#5aa2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+header{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+header img{width:72px;height:72px;border-radius:16px}
+h1{margin:0;font-size:34px;color:var(--red)}
+.sub{color:var(--grey);margin:4px 0 0}
+.team{border-left:4px solid var(--red);padding:8px 14px;margin:20px 0 28px;background:var(--card);border-radius:0 10px 10px 0}
+h2{font-size:20px;margin:32px 0 10px}
+.grid{display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.item b{display:block;margin-bottom:2px}
+.item span{color:var(--grey);font-size:14px}
+a{color:var(--link);text-decoration:none;word-break:break-word}
+a:hover{text-decoration:underline}
+.num{display:inline-block;min-width:26px;height:26px;border-radius:13px;background:var(--red);color:#fff;text-align:center;font-weight:700;font-size:14px;line-height:26px;margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--grey);font-weight:600}
+video{width:100%;max-width:300px;border-radius:14px;border:1px solid var(--line)}
+footer{margin-top:40px;color:var(--grey);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="Taza_Aua_icon_1024.png" alt="Иконка Taza Aua">
+<div><h1>Taza Aua</h1><p class="sub">Вместо цифр AQI — ответ словами: можно ли сегодня гулять вашему ребёнку, маме или вам.</p></div>
+</header>
+<div class="team"><b>Команда Taza Aua</b> · Университет «Туран», 2026<br>
+Балташ Жандос Маратулы — iOS-разработка (Xcode, SwiftUI)<br>
+Акимжанова К. Е. — исследование: интервью и проверка</div>
+
+<h2>Артефакты курса</h2>
+<div class="grid">
+<div class="item"><span class="num">1</span><b style="display:inline">Рабочая тетрадь App Design Workbook</b><br>
+<a href="Taza_Aua_App_Design_Workbook.pdf">Taza_Aua_App_Design_Workbook.pdf</a> <span>— 65 страниц, один файл в порядке шаблона: Define (Discover, Analyze, Plan) → Prototype (MVP, Map, Wireframe, Refine, прототип и иконка)</span></div>
+
+<div class="item"><span class="num">2</span><b style="display:inline">Кликабельный прототип</b><br>
+<a href="prototype/">Открыть прототип в браузере</a> <span>— 12 экранов главного пути, нажимайте на кнопки; работает без входа в аккаунт</span></div>
+
+<div class="item"><span class="num">3</span><b style="display:inline">Постер для App Showcase (A3)</b><br>
+<a href="Taza_Aua_poster_A3.pdf">Taza_Aua_poster_A3.pdf</a> <span>— QR-код ведёт на видео показа</span></div>
+
+<div class="item"><span class="num">4</span><b style="display:inline">Питч для App Showcase — текст и видео</b><br>
+<a href="#pitch">Текст питча ниже на странице</a> · <a href="Taza_Aua_Week14_App_Showcase.pdf">PDF: план запуска, питч, ответы на вопросы</a><br>
+<a href="video/Taza_Aua_demo.mp4">Видео показа приложения, 51 с</a>
+<!--REHEARSAL--></div>
+
+<div class="item"><span class="num">5</span><b style="display:inline">Приложение (Xcode, SwiftUI, SwiftData)</b><br>
+<a href="https://github.com/Eruashi/taza-aua">github.com/Eruashi/taza-aua</a> <span>— исходный код, UI-тесты; открыть <code>TazaAua.xcodeproj</code> и нажать ⌘R</span></div>
+</div>
+
+<h2>Отчёты по неделям разработки в Xcode</h2>
+<div class="grid">
+<div class="item"><a href="xcode/Taza_Aua_Week10_Xcode.pdf">Неделя 10</a> — список → экран дня, @State · <a href="video/Taza_Aua_week10.mp4">видео</a></div>
+<div class="item"><a href="xcode/Taza_Aua_Week11_Xcode.pdf">Неделя 11</a> — сценарий ввода «Для кого» · <a href="video/Taza_Aua_week11.mp4">видео</a></div>
+<div class="item"><a href="xcode/Taza_Aua_Week12_Xcode.pdf">Неделя 12</a> — SwiftData, данные после перезапуска · <a href="video/Taza_Aua_week12.mp4">видео</a></div>
+<div class="item"><a href="xcode/Taza_Aua_Week13_Xcode.pdf">Неделя 13</a> — проверка на 3 людях, доступность, страница App Store</div>
+</div>
+
+<h2 id="pitch">Текст питча (3 минуты)</h2>
+<table>
+<tr><th>Часть · время</th><th>Кто</th><th>Текст</th></tr>
+<tr><td>Начало<br>0:00–0:20</td><td>Акимжанова К. Е.</td><td>Утро в Алматы. Вы смотрите в окно — гор не видно. Ребёнку пора в сад, вечером секция. Гулять сегодня или сидеть дома? Этот вопрос каждую зиму задают тысячи родителей. Мы — команда Taza Aua.</td></tr>
+<tr><td>Проблема и пользователь<br>0:20–0:50</td><td>Акимжанова К. Е.</td><td>Мы поговорили с пятью алматинцами: две мамы, пенсионер с давлением, бегун и тренер. Все пятеро отменяют прогулки «на всякий случай». Приложения показывают цифры — AQI 150, AQI 200. Сара сказала: «Один сайт говорит 150, другой 200. Не знаю, кому верить». Людям нужна не цифра, а решение — и для своего ребёнка или мамы.</td></tr>
+<tr><td>Решение и показ<br>0:50–1:50</td><td>Балташ Ж. М.</td><td>Taza Aua отвечает словами. [Главный экран] «Сегодня: можно гулять с 11 до 23». Сверху — для кого совет. [Добавляю маму с астмой] Совет пересчитался: для неё порог строже — гулять только с 14 до 20. [Пятница] Красная — «Оставайтесь дома». Но сразу видно, когда тогда: суббота, с 8 утра. [Напомнить] Телефон спрашивает разрешение — и вот подтверждение: суббота, 08:00. Меньше минуты и ни одной цифры AQI. Цифры есть — под «Почему такой совет?», для тех, кому интересно.</td></tr>
+<tr><td>Что узнали на проверке<br>1:50–2:20</td><td>Акимжанова К. Е.</td><td>Мы дали рабочую версию трём людям из нашей аудитории. Ержан, папа двоих детей, открыл красную пятницу: «Ну ладно, дома. А когда тогда?» — и не смог поставить напоминание. Гульнара добавила маму: «А совет всё про ребёнка». Мы исправили три главные проблемы — то, что вы только что видели, появилось после этой проверки.</td></tr>
+<tr><td>Запуск и что дальше<br>2:20–2:45</td><td>Балташ Ж. М.</td><td>Дальше — настоящие данные Казгидромета и App Store в феврале, пока ещё сезон смога. Первые пользователи — родители: идём в родительские чаты садиков и в алматинские каналы о воздухе. Цель на первую неделю честная: 50 загрузок и 5 отзывов.</td></tr>
+<tr><td>Финал<br>2:45–3:00</td><td>Акимжанова К. Е.</td><td>Taza Aua. Вместо цифр AQI — ответ словами: можно ли сегодня гулять вашему ребёнку, маме или вам. QR-код на постере — видео за минуту. Спасибо!</td></tr>
+</table>
+
+<h2>Видео показа</h2>
+<video src="video/Taza_Aua_demo.mp4" controls playsinline preload="metadata"></video>
+
+<footer>Taza Aua · учебный проект, Университет «Туран», 2026. Данные о воздухе в версии — учебные.</footer>
+</main>
+</body>
+</html>
